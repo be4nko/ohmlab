@@ -810,7 +810,7 @@ input[type="range"].slider-success { accent-color: var(--color-success); }
 /* Quiz Module */
 .level-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 10px;
   margin-bottom: 16px;
 }
@@ -837,9 +837,58 @@ input[type="range"].slider-success { accent-color: var(--color-success); }
 
 .level-stars {
   color: #f59e0b;
-  font-size: 0.95rem;
-  letter-spacing: 2px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
   margin-top: 4px;
+  font-weight: 800;
+}
+
+.q-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.q-jump-pill {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-subtle);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.q-jump-pill:hover {
+  border-color: var(--color-current);
+  color: var(--color-current);
+}
+
+.q-jump-pill.solved {
+  border-color: #6ee7b7;
+  background: #ecfdf5;
+  color: var(--color-success);
+}
+
+.q-jump-pill.wrong {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: var(--color-danger);
+}
+
+.q-jump-pill.active {
+  border-color: var(--color-current);
+  background: var(--color-current);
+  color: #ffffff;
 }
 
 .option-list {
