@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欧姆定律实验室 · OhmLab 初中物理互动学习</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <rect width="36" height="36" rx="10" fill="#2563EB"/>
+            <path d="M10 24 C10 15, 14 10, 18 10 C22 10, 26 15, 26 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            <path d="M7 24 L13 24 M23 24 L29 24" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>欧姆定律实验室 <span class="brand-tag">OhmLab</span></h1>
+          <p class="brand-sub">初中物理 · 动态电路与生活场景交互学习</p>
+        </div>
+      </div>
+
+      <div class="header-stats">
+        <div class="stat-pill" title="闯关获得的星星数">
+          <span class="stat-icon">★</span>
+          <span id="global-stars">0</span>
+          <span class="stat-label">/ 15 颗星</span>
+        </div>
+        <div class="stat-pill stat-pill-accent" title="已掌握知识点进度">
+          <span id="global-progress">0%</span>
+          <span class="stat-label">掌握度</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Module Navigation -->
+    <nav class="module-nav" aria-label="学习模块导航">
+      <button class="nav-tab active" data-module="basics">
+        <span class="nav-badge nav-blue">1</span>
+        <span class="nav-title">原理启蒙台</span>
+        <span class="nav-desc">I=U/R · 水流类比</span>
+      </button>
+      <button class="nav-tab" data-module="dynamic">
+        <span class="nav-badge nav-purple">2</span>
+        <span class="nav-title">动态电路实验室</span>
+        <span class="nav-desc">滑片 · 开关 · 极值</span>
+      </button>
+      <button class="nav-tab" data-module="life">
+        <span class="nav-badge nav-orange">3</span>
+        <span class="nav-title">生活场景探秘</span>
+        <span class="nav-desc">油量表 · 电子秤 · 路灯</span>
+      </button>
+      <button class="nav-tab" data-module="fault">
+        <span class="nav-badge nav-red">4</span>
+        <span class="nav-title">电路故障排查</span>
+        <span class="nav-desc">断路 · 短路侦探</span>
+      </button>
+      <button class="nav-tab" data-module="quiz">
+        <span class="nav-badge nav-green">5</span>
+        <span class="nav-title">趣味闯关练习</span>
+        <span class="nav-desc">分步可视化解题</span>
+      </button>
+    </nav>
+
+    <!-- Color Legend Strip -->
+    <div class="legend-bar">
+      <span class="legend-title">电学色彩密码：</span>
+      <span class="legend-item"><i class="dot dot-current"></i><strong>蓝色 = 电流 I</strong>（粒子流动越快，电流越大）</span>
+      <span class="legend-item"><i class="dot dot-voltage"></i><strong>橙色 = 电压 U</strong>（色条越高/水压越大，电压越高）</span>
+      <span class="legend-item"><i class="dot dot-resistance"></i><strong>紫色 = 电阻 R</strong>（阻碍越强，电流越小）</span>
+    </div>
+
+    <!-- Main Content Views -->
+    <main class="main-stage">
+      <section id="view-basics" class="module-view active"></section>
+      <section id="view-dynamic" class="module-view"></section>
+      <section id="view-life" class="module-view"></section>
+      <section id="view-fault" class="module-view"></section>
+      <section id="view-quiz" class="module-view"></section>
+    </main>
+
+    <footer class="app-footer">
+      <span>欧姆定律互动实验室 · 离线纯前端版 · 学习进度自动保存在本机浏览器</span>
+    </footer>
+  </div>
+
+  <!-- Scripts (standard defer order for zero-CORS file:// compatibility) -->
+  <script src="js/state.js"></script>
+  <script src="js/module-basics.js"></script>
+  <script src="js/module-dynamic.js"></script>
+  <script src="js/module-life.js"></script>
+  <script src="js/module-fault.js"></script>
+  <script src="js/module-quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
