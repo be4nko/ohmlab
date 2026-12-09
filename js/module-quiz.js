@@ -9,7 +9,8 @@ window.OhmLab = window.OhmLab || {};
     { id: 2, title: '第2关：动态电路', desc: '滑片与开关变化' },
     { id: 3, title: '第3关：生活应用', desc: '油量表·秤·传感器' },
     { id: 4, title: '第4关：故障侦探', desc: '断路与短路诊断' },
-    { id: 5, title: '第5关：图像极值', desc: 'U-I图与安全范围' }
+    { id: 5, title: '第5关：图像极值', desc: 'U-I图与安全范围' },
+    { id: 6, title: '第6关：真题拓展', desc: '试卷全部19题还原' }
   ];
 
   const QUESTIONS = [
@@ -232,7 +233,7 @@ window.OhmLab = window.OhmLab || {};
         { tag: '4. 定结论', focus: 'meter', text: 'Rₚ_max = Uₚ_max / I_min = 3.0 V / 0.3 A = 10.0 Ω！选 C。' }
       ]
     }
-  ];
+  ].concat(app.LEVEL6_QUESTIONS || []);
 
   const state = {
     mode: 'levels',     // 'levels' | 'wrongbook'
@@ -259,6 +260,11 @@ window.OhmLab = window.OhmLab || {};
     const hiWire = focus === 'wire' ? '#2563eb' : '#334155';
     const hiRes = focus === 'resistor' ? '#dc2626' : '#7c3aed';
     const hiMeter = focus === 'meter' ? '#dc2626' : '#ea580c';
+
+    /* ---- 第6关全部19道真题专属配图 ---- */
+    if (q.level === 6 && app.renderLevel6Diagram) {
+      return app.renderLevel6Diagram(q, focus, demo);
+    }
 
     if (q.diagram === 'ui-graph') {
       return `
@@ -381,6 +387,9 @@ window.OhmLab = window.OhmLab || {};
   function levelStarsText(levelId) {
     const qs = QUESTIONS.filter(function (q) { return q.level === levelId; });
     const done = qs.filter(function (q) { return app.progress.solvedIds.includes(q.id); }).length;
+    if (qs.length > 5) {
+      return '★ ' + done + ' / ' + qs.length;
+    }
     return '★'.repeat(done) + '☆'.repeat(qs.length - done);
   }
 
@@ -418,10 +427,22 @@ window.OhmLab = window.OhmLab || {};
         ${pool.length > 0 ? `<span style="font-size:0.85rem; font-weight:700; color:var(--text-soft);">当前进度：第 ${state.qIndex + 1} / ${pool.length} 题</span>` : ''}
       </div>
 
+      ${pool.length > 3 ? `
+        <div class="q-jump-bar" aria-label="题号快速跳转">
+          ${pool.map(function (item, i) {
+            const isAct = i === state.qIndex;
+            const isSolved = app.progress.solvedIds.includes(item.id);
+            const isWrong = app.progress.wrongIds.includes(item.id);
+            const cls = isAct ? 'active' : (isSolved ? 'solved' : (isWrong ? 'wrong' : ''));
+            return `<button class="q-jump-pill ${cls}" data-quiz-jump="${i}" title="${item.title.slice(0, 24)}">${i + 1}</button>`;
+          }).join('')}
+        </div>
+      ` : ''}
+
       ${!q ? `
         <div class="card" style="text-align:center; padding:36px 20px;">
           <h2 style="margin:0 0 8px; color:var(--color-success);">错题本已经清空啦！太棒了！</h2>
-          <p style="color:var(--text-soft); margin:0 0 16px;">目前没有未攻克的错题，去挑战更多关卡收集满 15 颗星吧！</p>
+          <p style="color:var(--text-soft); margin:0 0 16px;">目前没有未攻克的错题，去挑战更多关卡收集满 34 颗星吧！</p>
           <button class="btn btn-primary" data-quiz-mode="levels">返回关卡闯关</button>
         </div>
       ` : `
@@ -563,6 +584,17 @@ window.OhmLab = window.OhmLab || {};
           state.showWalkthrough = true;
           state.wtStep = 0;
         }
+        render();
+      });
+    });
+
+    container.querySelectorAll('[data-quiz-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.qIndex = parseInt(btn.getAttribute('data-quiz-jump'), 10);
+        state.selectedOpt = null;
+        state.showWalkthrough = false;
+        state.wtStep = 0;
+        state.demoActive = false;
         render();
       });
     });
