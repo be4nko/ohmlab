@@ -65,7 +65,7 @@ window.OhmLab = window.OhmLab || {};
     const solvedCount = app.progress.solvedIds.length;
     if (starsEl) starsEl.textContent = String(solvedCount);
     if (progEl) {
-      const pct = Math.min(100, Math.round((solvedCount / 34) * 80 + (app.progress.visitedModules.length / 5) * 20));
+      const pct = Math.min(100, Math.round((solvedCount / 38) * 80 + (app.progress.visitedModules.length / 5) * 20));
       progEl.textContent = pct + '%';
     }
   };

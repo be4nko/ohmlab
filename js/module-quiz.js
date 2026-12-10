@@ -10,7 +10,7 @@ window.OhmLab = window.OhmLab || {};
     { id: 3, title: '第3关：生活应用', desc: '油量表·秤·传感器' },
     { id: 4, title: '第4关：故障侦探', desc: '断路与短路诊断' },
     { id: 5, title: '第5关：图像极值', desc: 'U-I图与安全范围' },
-    { id: 6, title: '第6关：真题拓展', desc: '试卷全部19题还原' }
+    { id: 6, title: '第6关：真题拓展', desc: '试卷19题+4道极值' }
   ];
 
   const QUESTIONS = [
@@ -442,7 +442,7 @@ window.OhmLab = window.OhmLab || {};
       ${!q ? `
         <div class="card" style="text-align:center; padding:36px 20px;">
           <h2 style="margin:0 0 8px; color:var(--color-success);">错题本已经清空啦！太棒了！</h2>
-          <p style="color:var(--text-soft); margin:0 0 16px;">目前没有未攻克的错题，去挑战更多关卡收集满 34 颗星吧！</p>
+          <p style="color:var(--text-soft); margin:0 0 16px;">目前没有未攻克的错题，去挑战更多关卡收集满 38 颗星吧！</p>
           <button class="btn btn-primary" data-quiz-mode="levels">返回关卡闯关</button>
         </div>
       ` : `

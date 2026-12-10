@@ -354,6 +354,80 @@ window.OhmLab = window.OhmLab || {};
         { tag: '3. 推电流', focus: 'current', text: '并联时电流与电阻成反比：I₁:I₂ = R₂:R₁ = 1:2。' },
         { tag: '4. 定结论', focus: 'meter', text: '甲表测 R₂（2 份），乙表测干路（1+2=3 份），所以 I甲:I乙 = 2:3！选 B。' }
       ]
+    },
+
+    /* ==================== 专项突破：滑动变阻器安全阻值范围 (20~23) ==================== */
+    {
+      id: 'range_1', level: 6, diagram: 'range_1',
+      title: '【极值范围① · V测滑变】电源电压 6V，定值电阻 R₀ = 6Ω 与滑动变阻器 Rₚ（20Ω 1A）串联，电流表量程 0~0.6A，电压表（测 Rₚ）量程 0~3V。为保证电路安全，Rₚ 允许接入的阻值范围是（ ）',
+      options: [
+        '4 Ω ~ 6 Ω',
+        '4 Ω ~ 20 Ω',
+        '6 Ω ~ 20 Ω',
+        '0 Ω ~ 6 Ω'
+      ],
+      answer: 0,
+      demoText: '安全区间 4Ω~6Ω：左边界受电流表 0.6A 限制（R总min=10Ω→Rₚmin=4Ω）；右边界受电压表 3V 限制（U₀=3V→Imin=0.5A→Rₚmax=6Ω）！',
+      steps: [
+        { tag: '1. 看连接', focus: 'wire', text: 'R₀ 与 Rₚ 串联，电压表测 Rₚ。Rₚ 变小时电流变大（易超 A 表）；Rₚ 变大时 Rₚ 分压变大（易超 V 表）。' },
+        { tag: '2. 求最小', focus: 'current', text: '限流比较：A 表 0.6A < 滑变 1A → 取 Imax = 0.6A。R总min = U / Imax = 6 / 0.6 = 10Ω → Rₚmin = 10 − 6 = 4Ω。' },
+        { tag: '3. 求最大', focus: 'meter', text: 'V 表测 Rₚ 满偏 Uₚmax = 3V → 此时 U₀ = 6 − 3 = 3V → Imin = 3 / 6 = 0.5A → Rₚmax = 3 / 0.5 = 6Ω（≤20Ω）。' },
+        { tag: '4. 定范围', focus: 'resistor', text: '综合左右两个安全红线，滑动变阻器允许接入范围是 4 Ω ~ 6 Ω！选 A。' }
+      ]
+    },
+    {
+      id: 'range_2', level: 6, diagram: 'range_2',
+      title: '【极值范围② · V测定值电阻反转】电源电压 9V，R₀ = 10Ω 与滑变 Rₚ（30Ω 1A）串联，电流表量程 0~0.6A，电压表改测 R₀ 两端电压（量程 0~3V）。为保证安全，Rₚ 允许接入的阻值范围是（ ）',
+      options: [
+        '5 Ω ~ 30 Ω',
+        '20 Ω ~ 30 Ω',
+        '10 Ω ~ 20 Ω',
+        '5 Ω ~ 20 Ω'
+      ],
+      answer: 1,
+      demoText: '反转陷阱！V 测 R₀ 时，A 表和 V 表都限制 Rₚ 最小值（V 满偏 3V 只允许 0.3A < 0.6A → Rₚmin=20Ω）；Rₚ 变大越安全，最大可到 30Ω！',
+      steps: [
+        { tag: '1. 看连接', focus: 'wire', text: '注意方向反转！V 测 R₀，Rₚ 减小时电流 I 和 U₀ 同时增大；Rₚ 增大时两表读数都减小，绝不会超量程！' },
+        { tag: '2. 求最小', focus: 'meter', text: '两重限流取小值：A 表限 0.6A；V 测 R₀ 限 U₀max=3V → I_V = 3/10 = 0.3A！故 Imax = 0.3A → R总min = 9/0.3 = 30Ω → Rₚmin = 20Ω。' },
+        { tag: '3. 求最大', focus: 'resistor', text: 'Rₚ 越大电流和 U₀ 越小，始终安全，因此最大值就是滑变自身最大阻值 30Ω！' },
+        { tag: '4. 定范围', focus: 'current', text: '综合得出安全阻值范围是 20 Ω ~ 30 Ω！选 B。' }
+      ]
+    },
+    {
+      id: 'range_3', level: 6, diagram: 'range_3',
+      title: '【极值范围③ · 含小灯泡多重限制】电源电压 4.5V，小灯泡 L 标有“2.5V 0.5A”（电阻不变 5Ω）与滑变 Rₚ（20Ω 1A）串联，电流表量程 0~0.6A，电压表（测 Rₚ）量程 0~3V。保证各元件安全，Rₚ 允许范围是（ ）',
+      options: [
+        '2.5 Ω ~ 10 Ω',
+        '4 Ω ~ 10 Ω',
+        '4 Ω ~ 20 Ω',
+        '5 Ω ~ 10 Ω'
+      ],
+      answer: 1,
+      demoText: '三重限流取最小：灯泡 0.5A < A表 0.6A < 滑变 1A → Imax=0.5A（Rₚmin=4Ω）；右限由 V表 3V 卡住（U_L=1.5V→Imin=0.3A→Rₚmax=10Ω）！',
+      steps: [
+        { tag: '1. 看连接', focus: 'wire', text: '先算灯泡电阻 R_L = U额 / I额 = 2.5V / 0.5A = 5Ω。串联电路有“灯泡、A表、滑变”三重电流上限！' },
+        { tag: '2. 求最小', focus: 'current', text: '三重限流取最小值：min(0.5A, 0.6A, 1A) = 0.5A（由灯泡保护决定）→ R总min = 4.5 / 0.5 = 9Ω → Rₚmin = 9 − 5 = 4Ω。' },
+        { tag: '3. 求最大', focus: 'meter', text: 'V 测 Rₚ 最大 3V → 此时 U_L = 4.5 − 3 = 1.5V（≤2.5V安全）→ Imin = 1.5 / 5 = 0.3A → Rₚmax = 3 / 0.3 = 10Ω（≤20Ω）。' },
+        { tag: '4. 定范围', focus: 'resistor', text: '安全阻值范围是 4 Ω ~ 10 Ω！（切记不要误用 0.6A 算成 2.5Ω 而烧坏灯泡！）选 B。' }
+      ]
+    },
+    {
+      id: 'range_4', level: 6, diagram: 'range_4',
+      title: '【极值范围④ · 并联干路限流】电源电压 6V，定值电阻 R₁ = 15Ω 与滑动变阻器 Rₚ（50Ω 2A）并联，干路电流表 A 量程为 0~0.6A。为保证电路安全，Rₚ 允许接入的阻值范围是（ ）',
+      options: [
+        '10 Ω ~ 50 Ω',
+        '15 Ω ~ 50 Ω',
+        '30 Ω ~ 50 Ω',
+        '3 Ω ~ 50 Ω'
+      ],
+      answer: 2,
+      demoText: '并联先算定值支路 I₁=6/15=0.4A → 干路限 0.6A，只剩 0.2A 给 Rₚ → Rₚmin=6/0.2=30Ω；阻值越大电流越小，最大可到 50Ω！',
+      steps: [
+        { tag: '1. 看连接', focus: 'wire', text: 'R₁ 与 Rₚ 并联，各支路电压恒为 6V，互不影响；电流表在干路，量程 0~0.6A。' },
+        { tag: '2. 求最小', focus: 'current', text: '先算 R₁ 支路恒定电流 I₁ = 6V / 15Ω = 0.4A → 滑变支路最大允许电流 Iₚmax = 0.6A − 0.4A = 0.2A（≤2A）。' },
+        { tag: '3. 算下限', focus: 'resistor', text: '由欧姆定律得滑变最小阻值：Rₚmin = U / Iₚmax = 6V / 0.2A = 30 Ω。' },
+        { tag: '4. 定范围', focus: 'meter', text: '并联时 Rₚ 越大支路电流越小，干路越安全，最大可调至铭牌上限 50Ω → 安全范围 30 Ω ~ 50 Ω！选 C。' }
+      ]
     }
   ];
 
@@ -781,6 +855,129 @@ window.OhmLab = window.OhmLab || {};
             <circle cx="235" cy="118" r="18" fill="${demo ? '#eff6ff' : '#fff7ed'}" stroke="${demo ? '#2563eb' : '#ea580c'}" stroke-width="2.5"/>
             <text x="235" y="116" text-anchor="middle" font-size="10" font-weight="800" fill="${demo ? '#2563eb' : '#ea580c'}">${demo ? '乙(A)' : '乙(V)'}</text>
             <text x="235" y="128" text-anchor="middle" font-size="8.5" font-weight="800" fill="#475569">${demo ? '测干路' : '测R₂'}</text>
+          </svg>
+        `;
+      }
+
+      /* ---- 4 道滑动变阻器安全阻值范围题专属配图（含红-绿-红安全区间条） ---- */
+      case 'range_1':
+      case 'range_2':
+      case 'range_3': {
+        const cfg = {
+          range_1: {
+            U: '6V', leftName: 'R₀=6Ω', rpSpec: 'Rₚ(20Ω 1A)', vOnLeft: false,
+            minLabel: '左限 4Ω (A表0.6A)', safeText: '安全区 4Ω ~ 6Ω', maxLabel: '右限 6Ω (V表3V)',
+            leftW: 78, greenW: 112, rightW: 100, hasRightRed: true
+          },
+          range_2: {
+            U: '9V', leftName: 'R₀=10Ω', rpSpec: 'Rₚ(30Ω 1A)', vOnLeft: true,
+            minLabel: '左限 20Ω (V表3V)', safeText: '安全区 20Ω ~ 30Ω', maxLabel: '右限 30Ω (滑变上限)',
+            leftW: 120, greenW: 170, rightW: 0, hasRightRed: false
+          },
+          range_3: {
+            U: '4.5V', leftName: 'L(2.5V 0.5A)', rpSpec: 'Rₚ(20Ω 1A)', vOnLeft: false,
+            minLabel: '左限 4Ω (灯0.5A)', safeText: '安全区 4Ω ~ 10Ω', maxLabel: '右限 10Ω (V表3V)',
+            leftW: 78, greenW: 124, rightW: 88, hasRightRed: true
+          }
+        }[q.diagram];
+
+        const barX = 25;
+        const barY = 166;
+        const showBar = demo || focus === 'resistor' || focus === 'meter';
+
+        return `
+          <svg viewBox="0 0 340 218" aria-label="串联安全阻值范围配图">
+            <!-- 主回路 -->
+            <path d="M 40 72 L 40 42 L 300 42 L 300 144 L 40 144 L 40 112" fill="none" stroke="${hiWire}" stroke-width="3"/>
+            <path d="M 40 72 L 40 42 L 300 42 L 300 144 L 40 144 L 40 112" class="current-particles" style="--flow-dur:1.0s"/>
+
+            <!-- 电源 -->
+            <rect x="22" y="72" width="36" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <text x="40" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">${cfg.U}</text>
+
+            <!-- 左侧固定元件 R0 或 灯泡 L -->
+            <rect x="74" y="28" width="84" height="28" rx="5" fill="${q.diagram === 'range_3' ? '#fef9c3' : '#ede9fe'}" stroke="${q.diagram === 'range_3' ? '#ca8a04' : '#7c3aed'}" stroke-width="2.5"/>
+            <text x="116" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="${q.diagram === 'range_3' ? '#854d0e' : '#5b21b6'}">${cfg.leftName}</text>
+
+            <!-- 右侧滑动变阻器 Rp -->
+            <rect x="180" y="28" width="88" height="28" rx="5" fill="#f1f5f9"/>
+            <rect x="180" y="28" width="52" height="28" rx="5" fill="#ddd6fe"/>
+            <rect x="180" y="28" width="88" height="28" rx="5" fill="none" stroke="${hiRes}" stroke-width="2.5"/>
+            <polygon points="227,18 237,18 232,28" fill="${hiRes}"/>
+            <text x="224" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">${cfg.rpSpec}</text>
+
+            <!-- 电压表 V (0~3V) -->
+            ${cfg.vOnLeft ? `
+              <path d="M 68 42 L 68 104 L 164 104 L 164 42" fill="none" stroke="${hiMeter}" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="86" y="90" width="60" height="26" rx="13" fill="#fff7ed" stroke="${hiMeter}" stroke-width="2"/>
+              <text x="116" y="107" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ea580c">V(0~3V)</text>
+            ` : `
+              <path d="M 174 42 L 174 104 L 274 104 L 274 42" fill="none" stroke="${hiMeter}" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="194" y="90" width="60" height="26" rx="13" fill="#fff7ed" stroke="${hiMeter}" stroke-width="2"/>
+              <text x="224" y="107" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ea580c">V(0~3V)</text>
+            `}
+
+            <!-- 电流表 A (0~0.6A) -->
+            <rect x="266" y="80" width="66" height="26" rx="13" fill="#eff6ff" stroke="${hiCurr}" stroke-width="2"/>
+            <text x="299" y="97" text-anchor="middle" font-size="9" font-weight="800" fill="#2563eb">A(0~0.6A)</text>
+
+            <!-- 底部红-绿-红安全阻值区间条 -->
+            ${showBar ? `
+              <rect x="${barX}" y="${barY}" width="${cfg.leftW}" height="18" rx="4" fill="#fca5a5"/>
+              <rect x="${barX + cfg.leftW}" y="${barY}" width="${cfg.greenW}" height="18" rx="3" fill="#10b981"/>
+              ${cfg.hasRightRed ? `<rect x="${barX + cfg.leftW + cfg.greenW}" y="${barY}" width="${cfg.rightW}" height="18" rx="4" fill="#fca5a5"/>` : ''}
+              <text x="${barX + cfg.leftW + cfg.greenW / 2}" y="${barY + 13}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">${cfg.safeText}</text>
+              <text x="${barX + 2}" y="${barY + 34}" text-anchor="start" font-size="9" font-weight="800" fill="#dc2626">${cfg.minLabel}</text>
+              <text x="${barX + 288}" y="${barY + 34}" text-anchor="end" font-size="9" font-weight="800" fill="${cfg.hasRightRed ? '#dc2626' : '#059669'}">${cfg.maxLabel}</text>
+            ` : `
+              <rect x="25" y="166" width="290" height="26" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="170" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">点击「▶ 在电路上动态演示」查看安全阻值区间条</text>
+            `}
+          </svg>
+        `;
+      }
+
+      case 'range_4': {
+        const showBar = demo || focus === 'resistor' || focus === 'meter';
+        return `
+          <svg viewBox="0 0 340 218" aria-label="并联干路限流安全阻值范围配图">
+            <!-- 干路与并联支路 -->
+            <path d="M 40 72 L 40 36 L 300 36 L 300 144 L 40 144 L 40 112" fill="none" stroke="${hiWire}" stroke-width="3"/>
+            <path d="M 90 36 L 90 104 L 246 104 L 246 36" fill="none" stroke="${hiWire}" stroke-width="3"/>
+            <path d="M 90 36 L 246 36" class="current-particles" style="--flow-dur:1.0s"/>
+            <path d="M 90 104 L 246 104" class="current-particles" style="--flow-dur:1.4s"/>
+
+            <!-- 电源 6V -->
+            <rect x="22" y="72" width="36" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <text x="40" y="96" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">6V</text>
+
+            <!-- 上支路 R1=15Ω -->
+            <rect x="128" y="22" width="80" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+            <text x="168" y="40" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">R₁=15Ω</text>
+            ${showBar ? `<text x="168" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563eb">恒定 I₁=0.4A</text>` : ''}
+
+            <!-- 下支路 Rp(50Ω 2A) -->
+            <rect x="120" y="90" width="96" height="28" rx="5" fill="#f1f5f9"/>
+            <rect x="120" y="90" width="60" height="28" rx="5" fill="#ddd6fe"/>
+            <rect x="120" y="90" width="96" height="28" rx="5" fill="none" stroke="${hiRes}" stroke-width="2.5"/>
+            <text x="168" y="108" text-anchor="middle" font-size="9.5" font-weight="800" fill="#5b21b6">Rₚ(50Ω 2A)</text>
+            ${showBar ? `<text x="168" y="132" text-anchor="middle" font-size="9.5" font-weight="800" fill="#7c3aed">Iₚmax=0.2A → Rₚmin=30Ω</text>` : ''}
+
+            <!-- 干路电流表 A(0~0.6A) -->
+            <rect x="266" y="76" width="66" height="26" rx="13" fill="#eff6ff" stroke="${hiCurr}" stroke-width="2"/>
+            <text x="299" y="93" text-anchor="middle" font-size="9" font-weight="800" fill="#2563eb">A(0~0.6A)</text>
+
+            <!-- 底部红-绿安全阻值区间条 -->
+            ${showBar ? `
+              <rect x="25" y="166" width="135" height="18" rx="4" fill="#fca5a5"/>
+              <rect x="160" y="166" width="155" height="18" rx="4" fill="#10b981"/>
+              <text x="237" y="179" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">安全区 30Ω ~ 50Ω</text>
+              <text x="27" y="200" text-anchor="start" font-size="9" font-weight="800" fill="#dc2626">左限 30Ω (干路A表0.6A)</text>
+              <text x="313" y="200" text-anchor="end" font-size="9" font-weight="800" fill="#059669">右限 50Ω (滑变上限)</text>
+            ` : `
+              <rect x="25" y="166" width="290" height="26" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+              <text x="170" y="183" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">点击「▶ 在电路上动态演示」查看安全阻值区间条</text>
+            `}
           </svg>
         `;
       }
