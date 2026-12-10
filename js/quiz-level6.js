@@ -373,7 +373,7 @@ window.OhmLab = window.OhmLab || {};
             <path d="M 40 80 L 40 48 L 300 48 L 300 164 L 40 164 L 40 124" class="current-particles" style="--flow-dur:${demo ? '0.6s' : '1.3s'}"/>
             <!-- V1 测电源总压 -->
             <path d="M 40 48 L 40 20 L 300 20 L 300 48" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
-            <circle cx="170" cy="20" r="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <rect x="145" y="8" width="50" height="24" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
             <text x="170" y="24" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ea580c">${demo ? 'V₁不变' : 'V₁'}</text>
             <!-- 电源 -->
             <rect x="24" y="80" width="32" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
@@ -447,8 +447,9 @@ window.OhmLab = window.OhmLab || {};
               <circle cx="110" cy="114" r="15" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
               <text x="110" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">${demo ? 'V₁↓' : 'V₁'}</text>
             ` : ''}
-            <rect x="176" y="34" width="90" height="28" rx="5" fill="#f1f5f9" stroke="${hiRes}" stroke-width="2.5"/>
-            <rect x="176" y="34" width="${px - 176}" height="28" rx="5" fill="#ddd6fe" stroke="${hiRes}" stroke-width="2.5"/>
+            <rect x="176" y="34" width="90" height="28" rx="5" fill="#f1f5f9"/>
+            <rect x="176" y="34" width="${px - 176}" height="28" rx="5" fill="#ddd6fe"/>
+            <rect x="176" y="34" width="90" height="28" rx="5" fill="none" stroke="${hiRes}" stroke-width="2.5"/>
             <polygon points="${px - 5},24 ${px + 5},24 ${px},34" fill="${hiRes}"/>
             <text x="221" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">${demo ? 'R₂↑' : '滑变R₂'}</text>
             <path d="M 170 48 L 170 114 L 272 114 L 272 48" fill="none" stroke="${hiMeter}" stroke-width="2" stroke-dasharray="4 3"/>
@@ -470,9 +471,10 @@ window.OhmLab = window.OhmLab || {};
             <text x="38" y="102" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">电源</text>
             <rect x="78" y="34" width="54" height="28" rx="5" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
             <text x="105" y="52" text-anchor="middle" font-size="11" font-weight="800" fill="#5b21b6">R₁</text>
-            <rect x="172" y="34" width="96" height="28" rx="5" fill="#f1f5f9" stroke="${hiRes}" stroke-width="2.5"/>
-            <rect x="172" y="34" width="${px - 172}" height="28" rx="5" fill="#ddd6fe" stroke="${hiRes}" stroke-width="2.5"/>
-            <text x="220" y="52" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">R₂(全接入)</text>
+            <rect x="172" y="34" width="96" height="28" rx="5" fill="#f1f5f9"/>
+            <rect x="172" y="34" width="${px - 172}" height="28" rx="5" fill="#ddd6fe"/>
+            <rect x="172" y="34" width="96" height="28" rx="5" fill="none" stroke="${hiRes}" stroke-width="2.5"/>
+            <text x="220" y="25" text-anchor="middle" font-size="10" font-weight="800" fill="#5b21b6">R₂(全接入)</text>
             <path d="M 172 48 L 172 114 L ${px} 114 L ${px} 62" fill="none" stroke="${hiMeter}" stroke-width="2.2" stroke-dasharray="4 3"/>
             <polygon points="${px - 5},70 ${px + 5},70 ${px},62" fill="${hiMeter}"/>
             <circle cx="${Math.round((172 + px) / 2)}" cy="114" r="16" fill="#fff7ed" stroke="${hiMeter}" stroke-width="2.5"/>
@@ -571,12 +573,16 @@ window.OhmLab = window.OhmLab || {};
                     class="current-particles overload" style="--flow-dur:0.25s"/>
             ` : ''}
             <rect x="24" y="78" width="32" height="44" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+            <text x="40" y="104" text-anchor="middle" font-size="10" font-weight="800" fill="#ea580c">电源</text>
             <rect x="176" y="30" width="68" height="26" rx="5" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.5"/>
             <text x="210" y="47" text-anchor="middle" font-size="10.5" font-weight="800" fill="#5b21b6">滑变R</text>
             <circle cx="116" cy="124" r="15" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
             <text x="116" y="128" text-anchor="middle" font-size="10.5" font-weight="800">L</text>
+            <rect x="68" y="76" width="24" height="17" rx="4" fill="#ffffff" stroke="${demo ? '#dc2626' : '#059669'}" stroke-width="1.5"/>
             <text x="80" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="${demo ? '#dc2626' : '#059669'}">S₁</text>
+            <rect x="143" y="76" width="24" height="17" rx="4" fill="#ffffff" stroke="${demo ? '#dc2626' : '#059669'}" stroke-width="1.5"/>
             <text x="155" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="${demo ? '#dc2626' : '#059669'}">S₂</text>
+            <rect x="248" y="76" width="24" height="17" rx="4" fill="#ffffff" stroke="${demo ? '#dc2626' : '#059669'}" stroke-width="1.5"/>
             <text x="260" y="88" text-anchor="middle" font-size="10" font-weight="800" fill="${demo ? '#dc2626' : '#059669'}">S₃</text>
             <circle cx="300" cy="105" r="17" fill="${demo ? '#fef2f2' : '#eff6ff'}" stroke="${demo ? '#dc2626' : '#2563eb'}" stroke-width="2.5"/>
             <text x="300" y="109" text-anchor="middle" font-size="10" font-weight="800" fill="${demo ? '#dc2626' : '#2563eb'}">${demo ? '烧坏!' : 'A'}</text>
@@ -630,29 +636,31 @@ window.OhmLab = window.OhmLab || {};
 
       case 'p90_9': {
         return `
-          <svg viewBox="0 0 320 195" aria-label="P90第9题小灯泡非线性I-U曲线图">
+          <svg viewBox="0 0 320 198" aria-label="P90第9题小灯泡非线性I-U曲线图">
             ${[1, 2, 3, 4, 5, 6].map(function (u) {
               const x = 45 + u * 40;
-              return `<line x1="${x}" y1="30" x2="${x}" y2="160" stroke="#e2e8f0" stroke-width="1"/>
-                      <text x="${x}" y="175" text-anchor="middle" font-size="10" fill="#64748b">${u}</text>`;
+              return `<line x1="${x}" y1="36" x2="${x}" y2="164" stroke="#e2e8f0" stroke-width="1"/>
+                      <text x="${x}" y="179" text-anchor="middle" font-size="10" fill="#64748b">${u}</text>`;
             }).join('')}
             ${[0.1, 0.2, 0.3, 0.4, 0.5].map(function (iv) {
-              const y = 160 - iv * 260;
+              const y = 164 - iv * 256;
               return `<line x1="45" y1="${y}" x2="285" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
                       <text x="39" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748b">${iv.toFixed(1)}</text>`;
             }).join('')}
-            <line x1="45" y1="160" x2="295" y2="160" stroke="#334155" stroke-width="2"/>
-            <line x1="45" y1="160" x2="45" y2="18" stroke="#334155" stroke-width="2"/>
-            <text x="296" y="175" font-size="10.5" font-weight="800" fill="#ea580c">U/V</text>
-            <text x="16" y="20" font-size="10.5" font-weight="800" fill="#2563eb">I/A</text>
-            <path d="M 45 160 Q 95 75 165 56 T 285 30" fill="none" stroke="#2563eb" stroke-width="3"/>
+            <line x1="45" y1="164" x2="295" y2="164" stroke="#334155" stroke-width="2"/>
+            <line x1="45" y1="164" x2="45" y2="22" stroke="#334155" stroke-width="2"/>
+            <text x="296" y="179" font-size="10.5" font-weight="800" fill="#ea580c">U/V</text>
+            <text x="45" y="15" text-anchor="middle" font-size="10.5" font-weight="800" fill="#2563eb">I/A</text>
+            <path d="M 45 164 Q 95 80 165 62 T 285 36" fill="none" stroke="#2563eb" stroke-width="3"/>
             ${demo || focus === 'current' || focus === 'meter' ? `
-              <circle cx="85" cy="108" r="5" fill="#059669" stroke="#fff" stroke-width="1.5"/>
-              <text x="92" y="114" font-size="9.5" font-weight="800" fill="#059669">(1V,0.2A)</text>
-              <line x1="165" y1="160" x2="165" y2="56" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
-              <line x1="45" y1="56" x2="165" y2="56" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
-              <circle cx="165" cy="56" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-              <text x="172" y="50" font-size="10" font-weight="800" fill="#dc2626">(3V, 0.4A)</text>
+              <circle cx="85" cy="113" r="5" fill="#059669" stroke="#fff" stroke-width="1.5"/>
+              <rect x="93" y="106" width="58" height="16" rx="4" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+              <text x="122" y="117" text-anchor="middle" font-size="9.5" font-weight="800" fill="#059669">(1V, 0.2A)</text>
+              <line x1="165" y1="164" x2="165" y2="62" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <line x1="45" y1="62" x2="165" y2="62" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <circle cx="165" cy="62" r="5.5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+              <rect x="173" y="68" width="60" height="16" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1"/>
+              <text x="203" y="79" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">(3V, 0.4A)</text>
             ` : ''}
           </svg>
         `;
