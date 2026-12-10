@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>欧姆定律实验室 · OhmLab 初中物理互动学习</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210c">
+  <link rel="stylesheet" href="css/styles.css?v=20261210d">
 </head>
 <body>
   <div class="app-shell">
@@ -28,6 +28,10 @@
       </div>
 
       <div class="header-stats">
+        <button id="btn-weekend-guide" class="header-action-btn" title="打开 1 个周末急救打卡路线">
+          <span>周末打卡</span>
+          <span id="weekend-badge" class="mini-badge">0/12</span>
+        </button>
         <div class="stat-pill" title="闯关获得的星星数">
           <span class="stat-icon">★</span>
           <span id="global-stars">0</span>
@@ -37,6 +41,7 @@
           <span id="global-progress">0%</span>
           <span class="stat-label">掌握度</span>
         </div>
+        <button id="btn-reset-stars" class="header-reset-btn" title="清零得星与错题本，重新开始刷题">重置星数</button>
       </div>
     </header>
 
@@ -91,14 +96,19 @@
     </footer>
   </div>
 
+  <!-- Modals: 周末急救打卡路线 & 重置星数确认 -->
+  <div id="weekend-modal" class="modal-root"></div>
+  <div id="reset-modal" class="modal-root"></div>
+
   <!-- Scripts (versioned for cache-busting, zero-CORS file:// compatible) -->
-  <script src="js/state.js?v=20261210c"></script>
-  <script src="js/module-basics.js?v=20261210c"></script>
-  <script src="js/module-dynamic.js?v=20261210c"></script>
-  <script src="js/module-life.js?v=20261210c"></script>
-  <script src="js/module-fault.js?v=20261210c"></script>
-  <script src="js/quiz-level6.js?v=20261210c"></script>
-  <script src="js/module-quiz.js?v=20261210c"></script>
-  <script src="js/app.js?v=20261210c"></script>
+  <script src="js/state.js?v=20261210d"></script>
+  <script src="js/module-basics.js?v=20261210d"></script>
+  <script src="js/module-dynamic.js?v=20261210d"></script>
+  <script src="js/module-life.js?v=20261210d"></script>
+  <script src="js/module-fault.js?v=20261210d"></script>
+  <script src="js/quiz-level6.js?v=20261210d"></script>
+  <script src="js/module-quiz.js?v=20261210d"></script>
+  <script src="js/weekend-guide.js?v=20261210d"></script>
+  <script src="js/app.js?v=20261210d"></script>
 </body>
 </html>
