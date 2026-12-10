@@ -560,4 +560,9 @@ window.OhmLab = window.OhmLab || {};
   app.initLife = function () {
     render();
   };
+
+  app.openLife = function (scene) {
+    if (scene) state.scene = scene;
+    render();
+  };
 })(window.OhmLab);

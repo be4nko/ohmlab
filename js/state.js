@@ -9,7 +9,8 @@ window.OhmLab = window.OhmLab || {};
   const defaultProgress = {
     solvedIds: [],       // 答对的题目 ID 列表
     wrongIds: [],        // 错题本 ID 列表
-    visitedModules: ['basics']
+    visitedModules: ['basics'],
+    weekendDone: []      // 周末急救打卡已完成任务 ID
   };
 
   function loadProgress() {
@@ -20,7 +21,8 @@ window.OhmLab = window.OhmLab || {};
       return {
         solvedIds: Array.isArray(parsed.solvedIds) ? parsed.solvedIds : [],
         wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
-        visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : ['basics']
+        visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : ['basics'],
+        weekendDone: Array.isArray(parsed.weekendDone) ? parsed.weekendDone : []
       };
     } catch (e) {
       return Object.assign({}, defaultProgress);
@@ -59,14 +61,40 @@ window.OhmLab = window.OhmLab || {};
     }
   };
 
+  app.toggleWeekendTask = function (taskId) {
+    if (app.progress.weekendDone.includes(taskId)) {
+      app.progress.weekendDone = app.progress.weekendDone.filter(function (id) { return id !== taskId; });
+    } else {
+      app.progress.weekendDone.push(taskId);
+    }
+    saveProgress();
+  };
+
+  app.resetStarsAndWrongbook = function () {
+    app.progress.solvedIds = [];
+    app.progress.wrongIds = [];
+    saveProgress();
+    if (app.resetQuizView) app.resetQuizView();
+    else if (app.initQuiz) app.initQuiz();
+  };
+
+  app.resetWeekendChecklist = function () {
+    app.progress.weekendDone = [];
+    saveProgress();
+  };
+
   app.updateHeaderStats = function () {
     const starsEl = document.getElementById('global-stars');
     const progEl = document.getElementById('global-progress');
+    const wkEl = document.getElementById('weekend-badge');
     const solvedCount = app.progress.solvedIds.length;
     if (starsEl) starsEl.textContent = String(solvedCount);
     if (progEl) {
       const pct = Math.min(100, Math.round((solvedCount / 38) * 80 + (app.progress.visitedModules.length / 5) * 20));
       progEl.textContent = pct + '%';
+    }
+    if (wkEl) {
+      wkEl.textContent = app.progress.weekendDone.length + '/12';
     }
   };
 

@@ -679,4 +679,9 @@ window.OhmLab = window.OhmLab || {};
   app.initDynamic = function () {
     render();
   };
+
+  app.openDynamic = function (scene) {
+    if (scene) state.scene = scene;
+    render();
+  };
 })(window.OhmLab);

@@ -337,4 +337,9 @@ window.OhmLab = window.OhmLab || {};
   app.initFault = function () {
     render();
   };
+
+  app.openFault = function (mode) {
+    if (mode) state.mode = mode;
+    render();
+  };
 })(window.OhmLab);

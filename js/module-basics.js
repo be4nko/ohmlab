@@ -396,4 +396,9 @@ window.OhmLab = window.OhmLab || {};
   app.initBasics = function () {
     render();
   };
+
+  app.openBasics = function (viewMode) {
+    if (viewMode) state.viewMode = viewMode;
+    render();
+  };
 })(window.OhmLab);

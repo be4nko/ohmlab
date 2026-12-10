@@ -641,4 +641,24 @@ window.OhmLab = window.OhmLab || {};
   app.initQuiz = function () {
     render();
   };
+
+  app.resetQuizView = function () {
+    state.selectedOpt = null;
+    state.showWalkthrough = false;
+    state.wtStep = 0;
+    state.demoActive = false;
+    render();
+  };
+
+  app.openQuiz = function (opts) {
+    const o = opts || {};
+    state.mode = o.mode || 'levels';
+    if (typeof o.level === 'number') state.level = o.level;
+    state.qIndex = typeof o.qIndex === 'number' ? o.qIndex : 0;
+    state.selectedOpt = null;
+    state.showWalkthrough = false;
+    state.wtStep = 0;
+    state.demoActive = false;
+    render();
+  };
 })(window.OhmLab);
