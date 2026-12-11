@@ -6,8 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>欧姆定律实验室 · OhmLab 初中物理互动学习</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261210d">
+  <title>初中物理电学实验室 · OhmLab 欧姆定律 & 电功电功率</title>
+  <link rel="stylesheet" href="css/styles.css?v=20261211">
 </head>
 <body>
   <div class="app-shell">
@@ -22,22 +22,22 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>欧姆定律实验室 <span class="brand-tag">OhmLab</span></h1>
-          <p class="brand-sub">初中物理 · 动态电路与生活场景交互学习</p>
+          <h1>初中物理电学实验室 <span class="brand-tag">OhmLab</span></h1>
+          <p class="brand-sub">欧姆定律 · 电功与电功率 · 互动电路实验与闯关</p>
         </div>
       </div>
 
       <div class="header-stats">
-        <button id="btn-weekend-guide" class="header-action-btn" title="打开 1 个周末急救打卡路线">
+        <button id="btn-weekend-guide" class="header-action-btn" title="打开周末急救打卡路线">
           <span>周末打卡</span>
-          <span id="weekend-badge" class="mini-badge">0/12</span>
+          <span id="weekend-badge" class="mini-badge">0/22</span>
         </button>
-        <div class="stat-pill" title="闯关获得的星星数">
+        <div class="stat-pill" title="双专题累计获得的星星数">
           <span class="stat-icon">★</span>
           <span id="global-stars">0</span>
-          <span class="stat-label">/ 38 颗星</span>
+          <span class="stat-label">/ 53 颗星</span>
         </div>
-        <div class="stat-pill stat-pill-accent" title="已掌握知识点进度">
+        <div class="stat-pill stat-pill-accent" title="双专题掌握度">
           <span id="global-progress">0%</span>
           <span class="stat-label">掌握度</span>
         </div>
@@ -45,8 +45,22 @@
       </div>
     </header>
 
-    <!-- Primary Module Navigation -->
-    <nav class="module-nav" aria-label="学习模块导航">
+    <!-- Dual-Topic Switcher -->
+    <div class="topic-bar" role="tablist" aria-label="物理专题切换">
+      <button class="topic-pill active" data-topic="ohm">
+        <span class="topic-dot" style="background:#2563eb;"></span>
+        <span>专题一：欧姆定律</span>
+        <span class="topic-count" id="topic-ohm-stars">0/38★</span>
+      </button>
+      <button class="topic-pill" data-topic="power">
+        <span class="topic-dot" style="background:#059669;"></span>
+        <span>专题二：电功与电功率</span>
+        <span class="topic-count" id="topic-power-stars">0/15★</span>
+      </button>
+    </div>
+
+    <!-- Primary Module Navigation (Topic 1: Ohm's Law) -->
+    <nav id="nav-ohm" class="module-nav" aria-label="欧姆定律模块导航">
       <button class="nav-tab active" data-module="basics">
         <span class="nav-badge nav-blue">1</span>
         <span class="nav-title">原理启蒙台</span>
@@ -69,8 +83,37 @@
       </button>
       <button class="nav-tab" data-module="quiz">
         <span class="nav-badge nav-green">5</span>
-        <span class="nav-title">趣味闯关练习</span>
-        <span class="nav-desc">分步可视化解题</span>
+        <span class="nav-title">欧姆闯关练习</span>
+        <span class="nav-desc">6关38题 · 分步解题</span>
+      </button>
+    </nav>
+
+    <!-- Primary Module Navigation (Topic 2: Electric Work & Power) -->
+    <nav id="nav-power" class="module-nav hidden" aria-label="电功与电功率模块导航">
+      <button class="nav-tab active" data-module="p-basics">
+        <span class="nav-badge nav-blue">1</span>
+        <span class="nav-title">电能表与W/P启蒙</span>
+        <span class="nav-desc">W=UIt · P=UI · 电费</span>
+      </button>
+      <button class="nav-tab" data-module="p-bulbs">
+        <span class="nav-badge nav-orange">2</span>
+        <span class="nav-title">铭牌与灯泡亮暗</span>
+        <span class="nav-desc">额定 vs 实际功率</span>
+      </button>
+      <button class="nav-tab" data-module="p-appliances">
+        <span class="nav-badge nav-red">3</span>
+        <span class="nav-title">多档位与焦耳定律</span>
+        <span class="nav-desc">电饭锅 · 三档位 · Q=I²Rt</span>
+      </button>
+      <button class="nav-tab" data-module="p-measure">
+        <span class="nav-badge nav-purple">4</span>
+        <span class="nav-title">测功率与极值曲线</span>
+        <span class="nav-desc">伏安法 · 滑变最大功率</span>
+      </button>
+      <button class="nav-tab" data-module="p-quiz">
+        <span class="nav-badge nav-green">5</span>
+        <span class="nav-title">电功率闯关练习</span>
+        <span class="nav-desc">5关15题 · 动态验证</span>
       </button>
     </nav>
 
@@ -78,17 +121,25 @@
     <div class="legend-bar">
       <span class="legend-title">电学色彩密码：</span>
       <span class="legend-item"><i class="dot dot-current"></i><strong>蓝色 = 电流 I</strong>（粒子流动越快，电流越大）</span>
-      <span class="legend-item"><i class="dot dot-voltage"></i><strong>橙色 = 电压 U</strong>（色条越高/水压越大，电压越高）</span>
-      <span class="legend-item"><i class="dot dot-resistance"></i><strong>紫色 = 电阻 R</strong>（阻碍越强，电流越小）</span>
+      <span class="legend-item"><i class="dot dot-voltage"></i><strong>橙色 = 电压 U</strong>（电势/水压越高，电压越大）</span>
+      <span class="legend-item"><i class="dot dot-resistance"></i><strong>紫色 = 电阻 R</strong>（阻碍越强，阻值越大）</span>
+      <span class="legend-item"><i class="dot dot-power"></i><strong>绿色 = 电功率 P / 电功 W</strong>（做功快慢与能耗）</span>
     </div>
 
     <!-- Main Content Views -->
     <main class="main-stage">
+      <!-- Topic 1 Views -->
       <section id="view-basics" class="module-view active"></section>
       <section id="view-dynamic" class="module-view"></section>
       <section id="view-life" class="module-view"></section>
       <section id="view-fault" class="module-view"></section>
       <section id="view-quiz" class="module-view"></section>
+      <!-- Topic 2 Views -->
+      <section id="view-p-basics" class="module-view"></section>
+      <section id="view-p-bulbs" class="module-view"></section>
+      <section id="view-p-appliances" class="module-view"></section>
+      <section id="view-p-measure" class="module-view"></section>
+      <section id="view-p-quiz" class="module-view"></section>
     </main>
 
     <footer class="app-footer">
@@ -101,14 +152,19 @@
   <div id="reset-modal" class="modal-root"></div>
 
   <!-- Scripts (versioned for cache-busting, zero-CORS file:// compatible) -->
-  <script src="js/state.js?v=20261210d"></script>
-  <script src="js/module-basics.js?v=20261210d"></script>
-  <script src="js/module-dynamic.js?v=20261210d"></script>
-  <script src="js/module-life.js?v=20261210d"></script>
-  <script src="js/module-fault.js?v=20261210d"></script>
-  <script src="js/quiz-level6.js?v=20261210d"></script>
-  <script src="js/module-quiz.js?v=20261210d"></script>
-  <script src="js/weekend-guide.js?v=20261210d"></script>
-  <script src="js/app.js?v=20261210d"></script>
+  <script src="js/state.js?v=20261211"></script>
+  <script src="js/module-basics.js?v=20261211"></script>
+  <script src="js/module-dynamic.js?v=20261211"></script>
+  <script src="js/module-life.js?v=20261211"></script>
+  <script src="js/module-fault.js?v=20261211"></script>
+  <script src="js/quiz-level6.js?v=20261211"></script>
+  <script src="js/module-quiz.js?v=20261211"></script>
+  <script src="js/power-basics.js?v=20261211"></script>
+  <script src="js/power-bulbs.js?v=20261211"></script>
+  <script src="js/power-appliances.js?v=20261211"></script>
+  <script src="js/power-measure.js?v=20261211"></script>
+  <script src="js/power-quiz.js?v=20261211"></script>
+  <script src="js/weekend-guide.js?v=20261211"></script>
+  <script src="js/app.js?v=20261211"></script>
 </body>
 </html>
