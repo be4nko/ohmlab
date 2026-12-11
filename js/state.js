@@ -76,6 +76,8 @@ window.OhmLab = window.OhmLab || {};
     saveProgress();
     if (app.resetQuizView) app.resetQuizView();
     else if (app.initQuiz) app.initQuiz();
+    if (app.resetPowerQuizView) app.resetPowerQuizView();
+    else if (app.initPowerQuiz) app.initPowerQuiz();
   };
 
   app.resetWeekendChecklist = function () {
@@ -87,14 +89,22 @@ window.OhmLab = window.OhmLab || {};
     const starsEl = document.getElementById('global-stars');
     const progEl = document.getElementById('global-progress');
     const wkEl = document.getElementById('weekend-badge');
-    const solvedCount = app.progress.solvedIds.length;
-    if (starsEl) starsEl.textContent = String(solvedCount);
+    const ohmStarsEl = document.getElementById('topic-ohm-stars');
+    const powerStarsEl = document.getElementById('topic-power-stars');
+
+    const solved = app.progress.solvedIds;
+    const powerSolved = solved.filter(function (id) { return id.indexOf('pq') === 0; }).length;
+    const ohmSolved = solved.length - powerSolved;
+
+    if (starsEl) starsEl.textContent = String(solved.length);
+    if (ohmStarsEl) ohmStarsEl.textContent = ohmSolved + '/38★';
+    if (powerStarsEl) powerStarsEl.textContent = powerSolved + '/15★';
     if (progEl) {
-      const pct = Math.min(100, Math.round((solvedCount / 38) * 80 + (app.progress.visitedModules.length / 5) * 20));
+      const pct = Math.min(100, Math.round((solved.length / 53) * 80 + (app.progress.visitedModules.length / 10) * 20));
       progEl.textContent = pct + '%';
     }
     if (wkEl) {
-      wkEl.textContent = app.progress.weekendDone.length + '/12';
+      wkEl.textContent = app.progress.weekendDone.length + '/22';
     }
   };
 
