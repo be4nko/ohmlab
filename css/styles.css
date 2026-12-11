@@ -1356,6 +1356,126 @@ input[type="range"].slider-success { accent-color: var(--color-success); }
   }
 }
 
+/* Interactive Formula Panorama (Power Basics) */
+.formula-lab-card {
+  margin-top: 16px;
+}
+
+.formula-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.62fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.formula-group-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.formula-group-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.formula-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.formula-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.formula-tile:hover {
+  border-color: var(--color-current);
+  transform: translateY(-1px);
+}
+
+.formula-tile.active {
+  border-color: var(--color-current);
+  background: #eff6ff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.14);
+}
+
+.formula-tile.locked {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  opacity: 0.88;
+}
+
+.formula-tile.locked.active {
+  border-color: var(--color-danger);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.16);
+}
+
+.ft-expr {
+  font-family: "Consolas", "SFMono-Regular", monospace;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.formula-tile.locked .ft-expr {
+  color: var(--color-danger);
+  text-decoration: line-through;
+}
+
+.ft-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.ft-tag-univ { background: #d1fae5; color: #065f46; }
+.ft-tag-pure { background: #ede9fe; color: #5b21b6; }
+.ft-tag-lock { background: #fee2e2; color: #b91c1c; }
+
+.ft-val {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.formula-detail-box {
+  margin-top: 12px;
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.formula-detail-box.locked {
+  border-color: #fca5a5;
+  background: #fff5f5;
+}
+
+@media (max-width: 1024px) {
+  .formula-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .module-nav, .level-grid {
