@@ -253,6 +253,82 @@ button, input, select {
 .dot-current { background: var(--color-current); }
 .dot-voltage { background: var(--color-voltage); }
 .dot-resistance { background: var(--color-resistance); }
+.dot-power { background: var(--color-success); }
+
+.hidden { display: none !important; }
+
+/* Dual-Topic Switcher Bar */
+.topic-bar {
+  display: inline-flex;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  flex-wrap: wrap;
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.topic-pill:hover {
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.topic-pill.active {
+  background: var(--color-current);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.22);
+}
+
+.topic-pill[data-topic="power"].active {
+  background: var(--color-success);
+  box-shadow: 0 3px 10px rgba(5, 150, 105, 0.22);
+}
+
+.topic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.topic-pill.active .topic-dot {
+  background: #ffffff !important;
+}
+
+.topic-count {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: var(--text-muted);
+}
+
+.topic-pill.active .topic-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.meter-box.power { border-color: #a7f3d0; background: #ecfdf5; }
+.meter-box.power .meter-value { color: var(--color-success); }
+.val-power { background: var(--color-success-light); color: var(--color-success); }
 
 /* Views */
 .module-view {
